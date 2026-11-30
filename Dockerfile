@@ -14,7 +14,8 @@ RUN find content -type f -name "*.md" -exec sed -i 's|/static/images/|/images/|g
 
 RUN hugo --minify --baseURL "/"
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30.8-alpine
+RUN apk upgrade --no-cache
 COPY --from=builder /src/public /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
